@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="./asserts/fontawesome-min/css/all.css">
+
+    <!-- codeMirror tools -->
+
+    <link rel="stylesheet" href="./asserts/codemirror-min/lib/codemirror.css">
+    <link rel="stylesheet" href="./asserts/codemirror-min/theme/neat.css">
+    <link rel="stylesheet" href="./asserts/codemirror-min/theme/dracula.css">
+    <link rel="stylesheet" href="./asserts/codemirror-min/theme/material-darker.css">
+
+
+    <script src="./asserts/codemirror-min/lib/codemirror.js"></script>
+    <script src="./asserts/codemirror-min/mode/xml.js"></script>
+    <script src="./asserts/codemirror-min/mode/css.js"></script>
+    <script src="./asserts/codemirror-min/mode/javascript.js"></script>
+    <script src="./asserts/codemirror-min/mode/htmlmixed.js"></script>
+
+    <script src="./asserts/codemirror-min/coddon/edit/matchbrackets.js"></script>
+    <script src="./asserts/codemirror-min/coddon/edit/closebrackets.js"></script>
+    <script src="./asserts/codemirror-min/coddon/edit/closetag.js"></script>
+    
+
+    <title>TelesCode</title>
+</head>
+<body>
+    <header class="header">
+        <h2><span id="t">T</span>eles<span id="c">C</span>ode</h2>
+        <nav>
+            <ul>
+                 <li class="project">MES PROJETS</li>
+                 <li class="save-project">SAUVEGARDER</li>
+                 <li class="about">A PROPOS</li>
+            </ul>
+        </nav>
+        <div id="menu" onclick="this.textContent = this.textContent==='&#10006'? '&#9776': '&#10006';">
+            &#9776
+        </div>
+        <aside id="aside">
+            <hr>
+            <ul>
+                 <li class="project">MES PROJETS</li>
+                 <li class="save-project">SAUVEGARDER</li>
+                 <li class="about">A PROPOS</li>
+            </ul>
+        </aside>
+    </header>
+    <!-- message de notice -->
+    <div id="notice"></div>
+
+    <!-- cadre de sauvegarde -->
+    <div id="save-box">
+        <div id="exit-save-box">
+            &#10006
+        </div>
+        <h3>Sauvegardez votre projet</h3>
+            <form class="project-save">
+                <label for="project-title">Entrez le titre du projet</label>
+                 <input type="text" id="project-title" placeholder="Ex: monPremierSite" required>
+                 <button type="submit">Sauvegarder</button>
+            </form>
+    </div>
+
+    <!-- cadre de projets -->
+     <div id="project-box">
+        <div id="exit-project-box">
+            &#10006
+        </div>
+        <h3>Tout vos projets ici</h3>
+        <hr>
+        <ul id="project-list">
+            <p id="no-project">AUCUN PROJET DISPONIBLE</p>
+            <!--liste des projets a afficher ici  -->
+            <!-- --------syntaxe---------- -->
+             <!-- <li>
+                <p class="title">
+                test1-mon premier projet
+                 </p>
+                <div class="buttons">
+                    <button class="open-project" data-project-title="...">
+                    ouvrir
+                </button>
+                <button class="delete-project" data-project-title="...">
+                    supprimer
+                </button>
+                </div>
+            </li> -->
+
+        </ul>   
+     </div>
+
+     <!--cadre de propos-->
+     
+     <div id="about-box">
+        <div id="exit-about-box">
+            &#10006
+        </div>
+        <h1>A propos de nous</h1>
+        <p>Bienvenu sur notre site d'interpreteur de html css et javScript en ligne</p>
+
+        <p>
+            Nous somme une equipe de developpeurs passionnes qui avons creee ce site web pour aider les utilisateurs a apprendrre le html css et JavaScript. Notre mission est de fournir un environnememnt de developement propice pour l'apprentissage.
+        </p>
+        <h3>Notre histoire</h3>
+
+        <p>
+            Notre euqipe a commence a travailler sur ce projet il y a quelques temps, avec l'objectif de creer un outil d'apprentissage du HTML CSS et JavaScript a ;a fois puisant et facile a utiliser.
+            Nous avpns travaille dur pour creer ce projet qui repond aux besoins de nos utilisateurs et qui leurs permet de coder en toute securite et en toute confiance.
+        </p>
+
+        <h3>Nos valeurs</h3>
+        <p>
+            - <b>Qualite</b> : Nous sommes engages a fournir un service de hauute qualite qui repond au besoin de nos utilisateurs.
+        </p>
+        <p>
+            - <b>Securite</b> : Nous ne receuillons aucune information vous concernant, vos donnes sont donc en securite lorsque vosu utilisez notre site web.
+        </p>
+        <p>
+            - <b>Innovation</b> : Nous sommes constamment a la recherche de nouvelles facons d'ameliorer notre site et ainsi de toujour repodre aux beoisns de nos utilisateurs.
+        </p>
+
+        <h3>Ce que nous faisons</h3>
+
+        <p>
+            Notre site web de codage en ligne permet aux utilisateurs d'ecrire du code et de l'interpreter directement sur notre plateforme avec un syeme de sauvegarde des projets directement sur le navigateur de l'utilisateur.
+        </p>
+
+        <h3>Pourquoi nous</h3>
+
+        <p>
+            Nous sommes une equipe de developpeurs passionnes qui sont engages a fournir un service de haute qualite. Nous sommes constatmment a la recherche de nouvelles facons d'ameliorer notre sevice et de repondre aux besoins de nos utilisateurs. Nous somme convaincu que notre site webest l;outil dont vous avez beoisn pour apprendre a coder en toute securite.
+        </p>
+     </div>
+
+
+    <div class="iframe-container">
+        <iframe  frameborder="15" id="output"></iframe>
+    </div>
+
+
+    <div class="container">
+        <div class="container-textarea">
+            <header class="header-html">HTML</header>
+            <textarea class="code" id="html" placeholder="html"></textarea>
+        </div>
+        <div class="container-textarea">
+            <header class="header-css">CSS</header>
+            <textarea class="code" id="css" placeholder="css"></textarea>
+        </div>
+        <div class="container-textarea">
+            <header class="header-js">JS</header>
+            <textarea class="code" id="js" placeholder="js"></textarea>
+        </div>
+    </div>
+    
+
+    <footer>
+        @copyright <br>
+        All right reserved...
+        &#10003
+    </footer>
+</body>
+<script src="index.js"></script>
+</html>

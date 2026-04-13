@@ -1,0 +1,60 @@
+<div class="all">
+<div class="a"></div>
+<div class="b"></div>
+<div class="c"></div>
+<div class="d"></div>
+<div class="e"></div>
+</div>
+
+
+
+body{
+display: flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:rgba(0,0,0,0.4);
+}
+.all{
+display: flex;
+align-items:center;
+justify-content:center;
+
+padding:10px
+}
+
+.all .a,.b,.c,.d,.e{
+height:45px;
+margin:5px;
+/*animation: grow 1s linear 6s infinite alternate;*/
+}
+
+.a{
+border:2px solid blue;
+  animation: grow 1s linear 5s infinite alternate;
+}
+.b{
+border:2px solid green;
+  animation: grow 1s linear 4s infinite alternate;
+}
+.c{
+border:2px solid red;
+  animation: grow 1s linear 3s infinite alternate;
+}
+.d{
+border:2px solid yellow;
+  animation: grow 1s linear 2s infinite alternate;
+}
+.e{
+border:2px solid blue;
+  animation: grow 1s linear 1s infinite alternate;
+}
+
+@keyframes grow{
+  from{
+    transform: scaleY(0);
+  }to
+  {
+    transform: scale(1);
+  }
+}

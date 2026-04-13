@@ -1,0 +1,46 @@
+<div id="container">
+  <h2>TelesCode</h2>
+
+    <button id="theme" onclick=switchBg()> change background</button>
+
+    </div>
+
+    *{
+    margin:0px;
+    padding:0px;
+    }
+    #container{
+       background: lightgray;
+       height: 100vh;
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       position:relative;
+    }
+
+    h2{
+      font-size: 50px;
+      font-family: 'poppins';
+      background:linear-gradient(blue,violet);
+      background-clip:text;
+      color:transparent;
+    }
+
+    #theme{
+       color:snow;
+       background:linear-gradient(rgba(0,0,0,1),rgba(0,0,0,0.5));
+       padding:5px;
+       border-radius:12px;
+       border:none;
+       font-size:16px;
+       position:fixed;
+       top:0;
+       right:0;
+       cursor:pointer;
+    }
+
+    function switchBg(){
+    let b= document.getElementById("container");
+        let color = Math.floor(Math.random()*1000000).toString().padStart(6,0);
+        b.style.background= "#"+color;
+    }

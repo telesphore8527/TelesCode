@@ -1,0 +1,147 @@
+<div class="carre">
+  <div class="glass"></div>
+  <div class="door1"></div>
+  <div class="door2"></div>
+  <div class="window"></div>
+
+  <div class="wheel1"></div>
+  <div class="wheel2"></div>
+  <div class="fog-lamp1"></div>
+  <div class="fog-lamp2"></div>
+</div>
+<hr>
+
+.carre{
+  border-radius:30px;
+  border-top-left-radius:60%;
+  border-bottom-right-radius:15px;
+  width:250px;
+  height:100px;
+  background:red;
+  position:relative;
+  left:1000px;
+  top:50px;
+  border: 2px solid;
+  box-shadow: 5px 45px 25px 1px rgba(0,0,0,0.4);
+  animation: drive 8s linear 2s infinite alternate;
+}
+
+.glass{
+  position:absolute;
+  border:2px solid black;
+  top:5px;
+  left:8px;
+  width:36%;
+  height:38%;
+  border-top-left-radius:180%;
+  background: rgba(0,0,0,0.5);  
+}
+
+.window{
+  position:absolute;
+  top:40%;
+  right:0;
+  height:1px;
+  border: 2px double;
+  width:95%;
+}
+
+.door1{
+  position:absolute;
+  top:0;
+  left:39%;
+  height:95%;
+  border: 2px double;
+  width:1px;
+}
+
+.door2{
+  position:absolute;
+  bottom:1px;
+  left:70%;
+  height:50%;
+  border: 2px double;
+  width:1px;
+}
+
+
+.fog-lamp1{
+position:absolute;
+  width:20px;
+  height:10px;
+  background-color:yellow;
+  border-radius:50%;
+  margin:16px;
+  top:46px;
+  left:-22px
+}
+
+.fog-lamp2{
+position:absolute;
+  width:15px;
+  height:15px;
+  background-color:yellow;
+  border-radius:50%;
+  margin:16px;
+  top:40px;
+  right:-22px
+}
+
+.wheel1{
+position:absolute;
+  width:30px;
+  height:30px;
+  background-color:gray;
+  border-radius:50%;
+  margin:16px;
+  bottom:-35px;
+  border: 10px solid black;
+}
+
+.wheel2{
+position:absolute;
+  width:30px;
+  height:30px;
+  background-color:gray;
+  border-radius:50%;
+  margin:16px;
+  right:0;
+  bottom:-35px;
+  border: 10px solid black;
+}
+
+@keyframes drive{
+  from{
+    left:1000px;
+   }
+   to{
+    left:0px;
+  }
+}
+
+
+let all = document.querySelector('body');
+let i=0.1;
+let fogLamp2 = document.querySelector('.fog-lamp2');
+let fogLamp1 = document.querySelector('.fog-lamp1');
+
+let interval = setInterval(function(){
+  if(i<1){
+   const j = 128+i*127;
+  all.style.background= "rgba(0,0,0,"+i+")";
+
+  fogLamp2.style.background = "rgb("+j+","+j+",0)";
+  fogLamp1.style.background = "rgb("+j+","+j+",0)";
+  fogLamp2.style.boxShadow = "15px 0px "+i*50+"px "+i*15+"px yellow";
+  fogLamp1.style.boxShadow = "-15px 0px "+i*50+"px "+i*15+"px yellow";
+  i += 0.015;
+  }else{
+     clearInterval(interval);
+   }
+  
+ },3000);
+
+
+
+
+
